@@ -16,16 +16,25 @@ const limpiar = s => String(s || '').trim().replace(/\s+/g, ' ').slice(0, 60);
 
 function listaRegalos() {
   const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA_REGALOS);
-  const filas = hoja.getRange(2, 1, Math.max(hoja.getLastRow() - 1, 1), 10).getDisplayValues();
+  const filas = hoja.getRange(2, 1, Math.max(hoja.getLastRow() - 1, 1), 11).getDisplayValues();
   return filas.filter(f => f[0]).map(f => ({
     id: f[0], categoria: f[1], regalo: f[2], detalle: f[3], cuando: f[4],
     necesita: Number(f[5]) || 0, reservados: Number(f[6]) || 0, faltan: Number(f[7]) || 0,
-    precio: f[8], donde: f[9]
+    precio: f[8], donde: f[9], buscar: f[10] || f[2]
   }));
 }
 
+function resumenReservas() {
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA_RESERVAS);
+  const n = hoja.getLastRow() - 1;
+  if (n < 1) return { reservas: 0, personas: 0 };
+  const datos = hoja.getRange(2, 2, n, 2).getValues();
+  const personas = new Set(datos.map(f => (String(f[0]).trim() + ' ' + String(f[1]).trim()).toLowerCase()));
+  return { reservas: n, personas: personas.size };
+}
+
 function doGet(e) {
-  const json = JSON.stringify({ regalos: listaRegalos() });
+  const json = JSON.stringify(Object.assign({ regalos: listaRegalos() }, resumenReservas()));
   const cb = e && e.parameter && e.parameter.callback;
   if (cb && /^[A-Za-z_$][\w$]*$/.test(cb)) {
     return ContentService.createTextOutput(cb + '(' + json + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
