@@ -128,6 +128,13 @@ h2::after { content: ""; display: block; width: 64px; height: 11px; margin-top: 
 .chip[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--foam); }
 .cat { display: flex; align-items: center; gap: 10px; font: 600 24px var(--display); margin: 24px 0 12px; color: var(--deep); }
 .cat::after { display: none; }
+.stage { position: relative; padding-left: 22px; margin-top: 10px; }
+.stage::before { content: ""; position: absolute; left: 6px; top: 64px; bottom: 0; width: 3px; border-radius: 3px; background: repeating-linear-gradient(180deg, var(--glass) 0 8px, transparent 8px 14px); }
+.stage-h { display: flex; align-items: center; gap: 12px; margin: 24px 0 0 -22px; }
+.stage-h svg { width: 56px; height: 56px; flex: none; filter: drop-shadow(0 6px 10px rgba(12,52,70,.15)); }
+.age { margin: 0; font: 600 14px var(--round); letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+.stage .cat { margin: 0; }
+.stage-s { margin: 6px 0 12px; color: var(--ink-soft); font-size: 15px; }
 .cat svg { width: 34px; height: 34px; flex: none; }
 .cards { display: grid; gap: 12px; }
 .card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: 0 6px 16px rgba(12,52,70,.06); transition: transform .2s, box-shadow .2s; }
@@ -208,9 +215,9 @@ footer a { color: var(--gold); font-weight: 600; }
 <section class="why">
   <div class="wrap">
     <h2>Cada regalo cuenta, grande o pequeño</h2>
-    <p>Armamos esta lista con calma, pensando en lo que vamos a usar en los primeros dos años. Hay opciones para todos los bolsillos y algunas se pueden regalar entre varios. Al marcar tu regalo, los demás verán que ya está cubierto y nada se repite.</p>
+    <p>Ordenamos la lista según lo que Eduardo va a necesitar a medida que crece, desde que llega a casa hasta sus primeros pasos. Hay opciones para todos los bolsillos y algunas se pueden regalar entre varios. Al marcar tu regalo, los demás verán que ya está cubierto y nada se repite.</p>
     <ol class="steps">
-      <li><span><b>Elige un regalo</b> de la lista, según tu presupuesto.</span></li>
+      <li><span><b>Elige un regalo</b> de la etapa que quieras, según tu presupuesto.</span></li>
       <li><span>Toca <b>"Lo regalo yo"</b> y escribe tu nombre. Queda anotado al instante.</span></li>
       <li><span><b>Cómpralo donde quieras</b> (te dejamos tiendas sugeridas) y llévalo el sábado 9 de enero.</span></li>
     </ol>
@@ -221,11 +228,11 @@ footer a { color: var(--gold); font-weight: 600; }
 <section class="tiers" id="lista">
   <div class="wrap">
     <h2>Para todos los bolsillos</h2>
-    <p class="sub">Toca una opción para ver solo esos regalos.</p>
+    <p class="sub">Toca una opción para ver solo esos regalos. Más abajo están ordenados por etapa, de recién nacido a los 2 años.</p>
     <div class="tiergrid" id="tiers">
-      <button class="tier" type="button" data-tier="low" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#eef6f3" stroke="#8fcfcf" stroke-width="2"/><path d="M14 22l4 4 8-10" fill="none" stroke="#1d6b80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Hasta $15.000</b><span>Cremas, toallitas, mordedores, libros</span></button>
-      <button class="tier" type="button" data-tier="mid" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff4e3" stroke="#ffd79a" stroke-width="2"/><rect x="12" y="17" width="16" height="12" rx="2" fill="#e06d52"/><rect x="18.5" y="17" width="3" height="12" fill="#8fcfcf"/><path d="M20 17c-2-5-8-5-8-2s5 2 8 2zM20 17c2-5 8-5 8-2s-5 2-8 2z" fill="#8fcfcf"/></svg><b>$15.000 a $40.000</b><span>Pañales, mamaderas, sábanas, ropa</span></button>
-      <button class="tier" type="button" data-tier="high" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fde6df" stroke="#e06d52" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="#1d6b80"/><circle cx="25" cy="17" r="4" fill="#4f9cbc"/><path d="M9 29c1-5 4-7 6-7s5 2 6 7M19 29c1-5 4-7 6-7s5 2 6 7" fill="#8fcfcf"/></svg><b>Entre varios</b><span>Silla de auto, extractor, silla de comer</span></button>
+      <button class="tier" type="button" data-tier="low" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#eef6f3" stroke="#8fcfcf" stroke-width="2"/><path d="M14 22l4 4 8-10" fill="none" stroke="#1d6b80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Hasta $15.000</b><span>Toallitas, ropita, muselinas, mordedores</span></button>
+      <button class="tier" type="button" data-tier="mid" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff4e3" stroke="#ffd79a" stroke-width="2"/><rect x="12" y="17" width="16" height="12" rx="2" fill="#e06d52"/><rect x="18.5" y="17" width="3" height="12" fill="#8fcfcf"/><path d="M20 17c-2-5-8-5-8-2s5 2 8 2zM20 17c2-5 8-5 8-2s-5 2-8 2z" fill="#8fcfcf"/></svg><b>$15.000 a $40.000</b><span>Pañales, mamaderas, sábanas, juguetes</span></button>
+      <button class="tier" type="button" data-tier="high" aria-pressed="false"><svg class="em" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fde6df" stroke="#e06d52" stroke-width="2"/><circle cx="15" cy="17" r="4" fill="#1d6b80"/><circle cx="25" cy="17" r="4" fill="#4f9cbc"/><path d="M9 29c1-5 4-7 6-7s5 2 6 7M19 29c1-5 4-7 6-7s5 2 6 7" fill="#8fcfcf"/></svg><b>Entre varios</b><span>Silla de auto, monitor, silla de comer</span></button>
     </div>
 
     <div class="diapers">
@@ -236,7 +243,7 @@ footer a { color: var(--gold); font-weight: 600; }
 
     <p class="status" id="status" role="status"></p>
     <div class="offline" id="offline" hidden>Estamos terminando de activar las reservas. Puedes ver todas las ideas y las tiendas; para marcar tu regalo, vuelve a intentarlo en unos minutos.</div>
-    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por categoría"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por etapa"></div>
     <div id="groups"></div>
   </div>
 </section>
@@ -267,15 +274,11 @@ footer a { color: var(--gold); font-weight: 600; }
     "Sodimac": q => "https://www.sodimac.cl/sodimac-cl/search?Ntt=" + encodeURIComponent(q),
     "Mercado Libre": q => "https://listado.mercadolibre.cl/" + encodeURIComponent(q.trim().toLowerCase().replace(/\s+/g, "-"))
   };
-  const ICON = {
-    "Pañales": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e3f2f1"/><path d="M9 14h22l-2 8c-1 6-5 9-9 9s-8-3-9-9z" fill="#fff" stroke="#8fcfcf" stroke-width="2"/><path d="M9 14h22" stroke="#1d6b80" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="2.5" fill="#ffd79a"/></svg>',
-    "Higiene y salud": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fde6df"/><rect x="14" y="11" width="12" height="20" rx="4" fill="#fff" stroke="#e06d52" stroke-width="2"/><path d="M20 16v8M16 20h8" stroke="#e06d52" stroke-width="2.6" stroke-linecap="round"/></svg>',
-    "Alimentación": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff4e3"/><rect x="15" y="14" width="10" height="17" rx="4" fill="#fff" stroke="#e9a93a" stroke-width="2"/><path d="M17 14l1-4h4l1 4" fill="#ffd79a"/><path d="M15 21h10" stroke="#8fcfcf" stroke-width="2"/></svg>',
-    "Sueño": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8e4fb"/><path d="M24 11a10 10 0 1 0 6 16 8 8 0 0 1-6-16z" fill="#a98be8"/><circle cx="13" cy="13" r="1.5" fill="#fff"/><circle cx="28" cy="12" r="1.2" fill="#fff"/></svg>',
-    "Paseo y seguridad": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e3f2f1"/><path d="M10 22h20a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#1d6b80"/><path d="M12 22c0-6 4-10 10-10v10" fill="#8fcfcf"/><circle cx="14" cy="31" r="2.5" fill="#0c3446"/><circle cx="27" cy="31" r="2.5" fill="#0c3446"/></svg>',
-    "Baño": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e3f2f1"/><circle cx="14" cy="15" r="3" fill="none" stroke="#8fcfcf" stroke-width="2"/><circle cx="22" cy="11" r="2" fill="none" stroke="#8fcfcf" stroke-width="2"/><path d="M9 21h22v3a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7z" fill="#4f9cbc"/></svg>',
-    "Juego y desarrollo": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff4e3"/><circle cx="20" cy="20" r="9" fill="#ffd79a"/><path d="M11 20h18M20 11v18" stroke="#e06d52" stroke-width="2.4"/></svg>',
-    "Ropa (solo tallas grandes)": '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fde6df"/><path d="M15 10l-6 5 3 4 3-2v14h10V17l3 2 3-4-6-5c-1 3-3 4-5 4s-4-1-5-4z" fill="#fff" stroke="#e06d52" stroke-width="2" stroke-linejoin="round"/></svg>'
+  const STAGES = {
+    "0 a 3 meses": { t: "La llegada", s: "Lo básico para sus primeras semanas en casa: pañales, ropita, alimentación y paseo.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e3f2f1"/><g transform="translate(12.4 19.3) scale(0.13)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><path d="M33 14h6l1 4h-8z" fill="#ffd79a"/></svg>' },
+    "3 a 6 meses": { t: "Descubre el mundo", s: "Empieza a jugar, a tomar cosas con las manos y le salen los primeros dientes.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff4e3"/><g transform="translate(8.8 16.9) scale(0.16)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><circle cx="44" cy="15" r="4" fill="#e06d52"/></svg>' },
+    "6 a 12 meses": { t: "Primeras comidas y gateo", s: "Empieza a comer sólidos y a moverse por toda la casa.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fde6df"/><g transform="translate(5.2 14.4) scale(0.19)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><path d="M42 10v10M39 10v4M45 10v4" stroke="#1d6b80" stroke-width="2" stroke-linecap="round"/></svg>' },
+    "1 a 2 años": { t: "Primeros pasos", s: "Camina, juega, apila y explora todo.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e8e4fb"/><g transform="translate(1.6 12.0) scale(0.22)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><path d="M40 12l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#ffd79a"/></svg>' }
   };
   const EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-5-7-5-7-2s4 2 7 2zM12 9c2-5 7-5 7-2s-4 2-7 2z"/></svg>';
@@ -292,7 +295,7 @@ footer a { color: var(--gold); font-weight: 600; }
   const tierOf = it => { const p = minPrice(it); return p >= 50000 ? "high" : p >= 15000 ? "mid" : "low"; };
   const faltan = it => Math.max(0, it.faltan - (local[it.id] || 0));
   const reservados = it => Math.min(it.necesita, it.reservados + (local[it.id] || 0));
-  const unit = it => it.categoria === "Pañales" ? "paquetes" : "unidades";
+  const unit = it => /^pan-|^toall/.test(it.id) ? "paquetes" : "unidades";
 
   let toastT;
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
@@ -349,7 +352,7 @@ footer a { color: var(--gold); font-weight: 600; }
     renderStats(); renderBars(); renderChips();
     const vis = items.filter(i => (cat === "Todos" || i.categoria === cat) && (!tier || tierOf(i) === tier));
     const cats = [...new Set(vis.map(i => i.categoria))];
-    $("groups").innerHTML = cats.length ? cats.map(c => `<h2 class="cat">${ICON[c] || ""}${esc(c)}</h2><div class="cards">${vis.filter(i => i.categoria === c).map(card).join("")}</div>`).join("") : '<p class="status">No hay regalos con ese filtro.</p>';
+    $("groups").innerHTML = cats.length ? cats.map(c => { const s = STAGES[c]; return `<div class="stage"><div class="stage-h">${s ? s.i : ""}<div><p class="age">${esc(c)}</p><h2 class="cat">${esc(s ? s.t : c)}</h2></div></div>${s ? `<p class="stage-s">${esc(s.s)}</p>` : ""}<div class="cards">${vis.filter(i => i.categoria === c).map(card).join("")}</div></div>`; }).join("") : '<p class="status">No hay regalos con ese filtro.</p>';
     const left = items.filter(i => faltan(i) > 0).length;
     $("status").textContent = `${left} de ${items.length} regalos todavía disponibles${tier ? " · filtro de presupuesto activo" : ""}.`;
   }
