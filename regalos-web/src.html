@@ -158,6 +158,18 @@ h2::after { content: ""; display: block; width: 64px; height: 11px; margin-top: 
 .prog .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--glass), var(--sea)); transition: width .6s; }
 .prog .txt { font-size: 13px; font-weight: 700; color: var(--sea); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card.done .prog .txt { color: var(--ok); }
+.badge.mont { color: #5b3f9e; background: #ece4fb; }
+.rec { margin-top: 12px; display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: linear-gradient(135deg, #fff8ec, #fef1e8); border: 1px solid #f3dcc0; }
+.rec-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #a0521f; }
+.rec-a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #fff; border: 1px solid #f1dcc4; text-decoration: none; color: var(--deep); transition: transform .12s, border-color .2s; }
+.rec-a:hover { transform: translateY(-1px); border-color: var(--coral); }
+.rec-a b { display: block; font-weight: 600; font-size: 15px; }
+.rec-a small { display: block; font-size: 12px; color: var(--ink-soft); }
+.rec-a svg { width: 16px; height: 16px; flex: none; color: var(--coral); }
+.mont-box { margin-top: 18px; padding: 16px; border-radius: 18px; background: rgba(201,176,245,.14); border: 1px solid rgba(201,176,245,.4); }
+.mont-box b { color: #fff; }
+.mont-box p { margin: 6px 0 0; }
+.sernac { margin: 14px 0 0; font-size: 13px; color: #a9d3d1; }
 .give { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; width: 100%; min-height: 50px; border-radius: 14px; border: 0; background: var(--coral); color: #fff; font: 600 17px var(--body); cursor: pointer; box-shadow: 0 8px 16px rgba(224,109,82,.3); transition: transform .12s, box-shadow .2s, filter .2s; -webkit-tap-highlight-color: transparent; }
 .give:hover { transform: translateY(-2px); box-shadow: 0 12px 20px rgba(224,109,82,.35); }
 .give:active { transform: translateY(2px) scale(.99); box-shadow: 0 3px 8px rgba(224,109,82,.3); filter: brightness(.95); }
@@ -221,6 +233,7 @@ footer a { color: var(--gold); font-weight: 600; }
       <li><span>Toca <b>"Lo regalo yo"</b> y escribe tu nombre. Queda anotado al instante.</span></li>
       <li><span><b>Cómpralo donde quieras</b> (te dejamos tiendas sugeridas) y llévalo el sábado 9 de enero.</span></li>
     </ol>
+    <div class="mont-box"><b>Con una línea Montessori, sin ser estrictos</b><p>Elegimos juguetes simples, de preferencia de madera, que lo inviten a mirar, tocar, moverse y explorar a su ritmo. Los marcamos con la etiqueta <b>Montessori</b> y puedes verlos juntos con el filtro.</p></div>
     <p class="note">Ningún regalo es obligatorio: lo más importante es que nos acompañes 💙</p>
   </div>
 </section>
@@ -239,6 +252,7 @@ footer a { color: var(--gold); font-weight: 600; }
       <h3>Eduardo usará cerca de <b id="yearTotal">2.700</b> pañales en su primer año</h3>
       <p>Los pañales son el regalo más útil. Mejor tallas P, M y G, que se usan por más tiempo. Así vamos en cada talla:</p>
       <div class="bars" id="bars"></div>
+      <p class="sernac">En el estudio de pañales de SERNAC, Emubaby Premium fue el más absorbente y Huggies Natural Care el que mejor mantuvo seco. El precio no siempre indica calidad, así que en cada talla te dejamos ambos.</p>
     </div>
 
     <p class="status" id="status" role="status"></p>
@@ -280,6 +294,28 @@ footer a { color: var(--gold); font-weight: 600; }
     "6 a 12 meses": { t: "Primeras comidas y gateo", s: "Empieza a comer sólidos y a moverse por toda la casa.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fde6df"/><g transform="translate(5.2 14.4) scale(0.19)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><path d="M42 10v10M39 10v4M45 10v4" stroke="#1d6b80" stroke-width="2" stroke-linecap="round"/></svg>' },
     "1 a 2 años": { t: "Primeros pasos", s: "Camina, juega, apila y explora todo.", i: '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#e8e4fb"/><g transform="translate(1.6 12.0) scale(0.22)"><path d="M22 92c0-38 36-56 80-54 46 2 74 24 82 54 4 16-10 30-40 34-36 5-84 4-104-6C28 116 22 104 22 92z" fill="#4f9cbc"/><path d="M30 104c18 16 62 22 104 18 24-2 42-8 48-22-6 22-30 30-64 32-40 2-74-8-88-28z" fill="#eef6f3"/><path d="M180 86c18-16 30-30 44-28-6 12-8 22 0 36-16 4-30-2-44-8z" fill="#3c86a6"/><circle cx="58" cy="82" r="7" fill="#0c3446"/><ellipse cx="50" cy="96" rx="9" ry="4.5" fill="#f2a08c"/></g><path d="M40 12l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#ffd79a"/></svg>' }
   };
+  // Productos recomendados (links verificados en diciembre 2026). Los precios cambian, revisa en la tienda.
+  const REC = {
+    "pan-p": [["Huggies Natural Care P", "Jumbo", "https://www.jumbo.cl/panal-huggies-natural-care-peq-34un/p"], ["Emubaby Super Premium P", "Líder", "https://www.lider.cl/ip/PANAL-EMUBABY-SUPER-PREMIUM-22-UN-P/00780460354228"]],
+    "toall": [["WaterWipes 60 u", "Salcobrand", "https://salcobrand.cl/products/waterwipes-toallitas-humedas-60-unidades"], ["WaterWipes 180 u", "Salcobrand", "https://salcobrand.cl/products/waterwipes-toallitas-humedas-180-unidades"], ["WaterWipes", "Líder", "https://super.lider.cl/v/waterwipes"]],
+    "pan-m": [["Emubaby Super Premium M (104 u)", "Jumbo", "https://www.jumbo.cl/panal-emubaby-super-premium-m-104un-2026764/p"], ["Emubaby Super Premium M (42 u)", "Salcobrand", "https://salcobrand.cl/products/panal-desechable-emubaby-super-premium-talla-m-42-unidades"]],
+    "pan-g": [["Huggies Natural Care G (96 u)", "Jumbo", "https://www.jumbo.cl/pan-hnc-g-x-96-2039263/p"], ["Huggies Active Sec G", "Jumbo", "https://www.jumbo.cl/panal-huggies-active-sec-g66-1992213/p"]],
+    "pan-xg": [["Huggies Natural Care XG (96 u)", "Jumbo", "https://www.jumbo.cl/panal-huggies-natural-care-xg96-1992214/p"], ["Emubaby Super Premium XG", "Líder", "https://www.lider.cl/ip/Panales-Emubaby-Super-Premium-XG-34-un/00780460354211"]],
+    "movil": [["Móviles Montessori 0 a 3 meses", "Kuntenti", "https://kuntenti.com/categorias/moviles/de-0-a-3-meses/"], ["Móvil Octaedros", "Playroom", "https://playroom.cl/producto/movil-montessori-octaedros-diy/"]],
+    "mam": [["Set Philips Avent con cepillo", "Paris", "https://www.paris.cl/set-mamaderas-philips-avent-scd83712-con-cepillo-MKAYRCCXMD.html"], ["Dr. Brown's anticólicos", "Falabella", "https://www.falabella.com/falabella-cl/brand/DR%20BROWN'S"]],
+    "silla-a": [["Sillas Joie i-Size", "Bebesit", "https://bebesit.cl/collections/sillas-de-auto-joie"], ["Sillas Nuna", "Nuna Chile", "https://nuna.cl/collections/sillas-de-auto"], ["Sillas certificadas", "Mininuts", "https://www.mininuts.cl/collections/silla-de-auto"]],
+    "porta": [["Portabebés Ergobaby", "Falabella", "https://www.falabella.com/falabella-cl/seller/Ergobaby"]],
+    "gimn": [["Gimnasio de madera Bandú", "Mercado Libre", "https://www.mercadolibre.cl/tienda/bandu-61345"], ["Gimnasio de madera Aura", "Easy", "https://www.easy.cl/gimnasio-infantil-de-madera-aura-naturalblanco-1464802/p"]],
+    "sonaj": [["Juguetes Montessori de madera", "Panguitoys", "https://www.panguitoys.cl/montessori"], ["Sonajeros y aros", "Aggi Chile", "https://www.aggichile.cl/"]],
+    "set-mont": [["Sets Montessori 0 a 12 meses", "Wiwaku", "https://www.wiwaku.cl/collections/sets-montessori-bebe-0-12-meses"], ["Juguetes 0 a 12 meses", "La Casita en el Árbol", "https://www.jugueterialacasitaenelarbol.cl/0-12-meses"]],
+    "silla-c": [["Stokke Tripp Trapp", "Stokke Chile", "https://stokkechile.cl/collections/tripp-trapp"], ["Tripp Trapp + Baby Set", "Pichintun", "https://www.pichintun.com/products/pack-silla-tripp-trapp%C2%AE-baby-set-natural-stokke"], ["Silla ajustable de madera", "Monchy", "https://monchy.cl/producto/silla-infantil-ajustable/"]],
+    "perman": [["Juguetes Montessori de madera", "7 Colores Kids", "https://7coloreskids.cl/collections/juguetes-montessori"]],
+    "empuje": [["Juguetes Montessori de madera", "Panguitoys", "https://www.panguitoys.cl/montessori"]],
+    "pikler": [["Triángulos Pikler", "Falabella", "https://www.falabella.com/falabella-cl/collection/triangulo-pikler"]],
+    "torre": [["Torres MyTorre", "Falabella", "https://www.falabella.com/falabella-cl/brand/MY%20TORRE"]],
+    "bloques": [["Juguetes Montessori de madera", "7 Colores Kids", "https://7coloreskids.cl/collections/juguetes-montessori"]]
+  };
+  const MONT = new Set(["movil", "espejo", "gimn", "sonaj", "libros", "set-mont", "silla-c", "perman", "empuje", "pikler", "torre", "bloques"]);
   const EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-5-7-5-7-2s4 2 7 2zM12 9c2-5 7-5 7-2s-4 2-7 2z"/></svg>';
 
@@ -315,14 +351,18 @@ footer a { color: var(--gold); font-weight: 600; }
     }).join("");
   }
   function renderChips() {
-    const cats = ["Todos", ...new Set(items.map(i => i.categoria))];
+    const cats = ["Todos", ...new Set(items.map(i => i.categoria)), "Montessori"];
     $("chips").innerHTML = cats.map(c => `<button class="chip" type="button" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
     document.querySelectorAll(".tier").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tier === tier)));
   }
   function shops(it) {
     const list = String(it.donde || "").split(",").map(s => s.trim()).filter(s => SHOPS[s]);
     if (!list.length) return "";
-    return `<div class="shops"><span>Ver en:</span>${list.map(s => `<a class="shop" href="${esc(SHOPS[s](it.buscar || it.regalo))}" target="_blank" rel="noopener">${esc(s)}${EXT}</a>`).join("")}</div>`;
+    return `<div class="shops"><span>Buscar en:</span>${list.map(s => `<a class="shop" href="${esc(SHOPS[s](it.buscar || it.regalo))}" target="_blank" rel="noopener">${esc(s)}${EXT}</a>`).join("")}</div>`;
+  }
+  function rec(it) {
+    const r = REC[it.id]; if (!r) return "";
+    return `<div class="rec"><span class="rec-t">Recomendados</span>${r.map(([n, s, u]) => `<a class="rec-a" href="${esc(u)}" target="_blank" rel="noopener"><span><b>${esc(n)}</b><small>${esc(s)}</small></span>${EXT}</a>`).join("")}</div>`;
   }
   function card(it) {
     const f = faltan(it), r = reservados(it), done = f === 0;
@@ -331,8 +371,9 @@ footer a { color: var(--gold); font-weight: 600; }
     const open = openId === it.id && !done;
     return `<article class="card${done ? " done" : ""}" id="c-${esc(it.id)}">
       <h3>${esc(it.regalo)}</h3>
-      <div class="badges"><span class="badge when">${esc(it.cuando)}</span><span class="badge price">${esc(it.precio)}</span>${group ? '<span class="badge group">Ideal entre varios</span>' : ""}</div>
+      <div class="badges"><span class="badge when">${esc(it.cuando)}</span><span class="badge price">${esc(it.precio)}</span>${group ? '<span class="badge group">Ideal entre varios</span>' : ""}${MONT.has(it.id) ? '<span class="badge mont">Montessori</span>' : ""}</div>
       <p class="det">${esc(it.detalle)}</p>
+      ${rec(it)}
       ${shops(it)}
       <div class="prog"><div class="track"><div class="fill" style="width:${pct.toFixed(1)}%"></div></div><span class="txt">${done ? "¡Completo, gracias!" : it.necesita > 1 ? `Faltan ${f} de ${it.necesita} ${unit(it)}` : "Disponible"}</span></div>
       ${done ? "" : open ? form(it, f) : `<button class="give" type="button" data-give="${esc(it.id)}">${GIFT}Lo regalo yo</button>`}
@@ -350,7 +391,7 @@ footer a { color: var(--gold); font-weight: 600; }
   }
   function render() {
     renderStats(); renderBars(); renderChips();
-    const vis = items.filter(i => (cat === "Todos" || i.categoria === cat) && (!tier || tierOf(i) === tier));
+    const vis = items.filter(i => (cat === "Todos" || i.categoria === cat || (cat === "Montessori" && MONT.has(i.id))) && (!tier || tierOf(i) === tier));
     const cats = [...new Set(vis.map(i => i.categoria))];
     $("groups").innerHTML = cats.length ? cats.map(c => { const s = STAGES[c]; return `<div class="stage"><div class="stage-h">${s ? s.i : ""}<div><p class="age">${esc(c)}</p><h2 class="cat">${esc(s ? s.t : c)}</h2></div></div>${s ? `<p class="stage-s">${esc(s.s)}</p>` : ""}<div class="cards">${vis.filter(i => i.categoria === c).map(card).join("")}</div></div>`; }).join("") : '<p class="status">No hay regalos con ese filtro.</p>';
     const left = items.filter(i => faltan(i) > 0).length;
