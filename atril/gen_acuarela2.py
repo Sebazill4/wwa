@@ -51,7 +51,7 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril
 {cloud(70,170,1.05)}{cloud(548,236,.8)}{cloud(118,486,.7)}
 {gull(470,58,1.1)}{gull(500,74,.8)}{gull(96,62,.9)}{gull(80,410,.7)}
 {sparkle(118,92,1.1)}{sparkle(500,128,.8)}{sparkle(96,250,.9,"#9cc0d6")}{sparkle(528,300,1,"#d9a85e")}{sparkle(150,372,.7,"#9cc0d6")}{sparkle(470,402,.8,"#e8a58c")}{sparkle(300,190,.6,"#d9a85e")}
-{bubbles([(252,476,3),(260,458,2),(356,486,2.6),(364,468,1.8)])}
+{bubbles([(258,500,2.6),(352,508,2.2)])}
 <!-- marco pintado -->
 <g filter="url(#ink)" fill="none" stroke="#9cbfcd" stroke-width="1.3" opacity=".75"><rect x="20" y="20" width="570" height="870" rx="16"/></g>
 <g filter="url(#ink)" fill="none" stroke="#e2bfa6" stroke-width=".9" opacity=".7" stroke-dasharray="3 5"><rect x="27" y="27" width="556" height="856" rx="12"/></g>
@@ -74,8 +74,8 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril
 {jelly(70,712,1.15,"#f4bfd8","#e7a0c4")}{jelly(546,700,1,"#d9c8f4","#b9a2e6")}{jelly(430,752,.75,"#f8cfb8","#eeab8f")}
 {bubbles([(80,640,5),(92,620,3),(530,610,6),(545,585,3.5),(300,560,3),(160,760,4),(470,770,3)])}
 <!-- ballenas (estilo de la foto) -->
-<g transform="translate(8 452) scale(.27)">{W.spout()}{W.whale("#7fa8d9","#4f78b4",extra=W.GLASSES)}</g>
-<g transform="translate(602 462) scale(-.25 .25)">{W.spout()}{W.whale("#9cbde6","#6a91c8",extra=W.LASHES+W.BOW)}</g>
+<g transform="translate(8 452) scale(.27)">{W.whale("#7fa8d9","#4f78b4",extra=W.GLASSES)}</g>
+<g transform="translate(602 462) scale(-.25 .25)">{W.whale("#9cbde6","#6a91c8",extra=W.LASHES+W.BOW)}</g>
 <g transform="translate(214 622) scale(.15)">{W.whale("#b3d0ee","#7ca2d2",extra=W.HAT)}</g>
 <!-- olas por delante: las ballenas quedan dentro del agua -->
 <g filter="url(#brush)" fill="none" stroke-linecap="round">
