@@ -50,7 +50,6 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril
 <g filter="url(#blot)" opacity=".6"><circle cx="520" cy="92" r="34" fill="#f6c9a6"/></g>
 {cloud(70,170,1.05)}{cloud(548,236,.8)}{cloud(118,486,.7)}
 {gull(470,58,1.1)}{gull(500,74,.8)}{gull(96,62,.9)}{gull(80,410,.7)}
-<g transform="translate(305 594) scale(.9)"><g filter="url(#ink)" fill="none" stroke="#5d7f8f" stroke-width="1.4" stroke-linecap="round"><path d="M0 0v-26"/><path d="M-12 2h26l-4 5h-18z" fill="#e8a58c"/></g><g filter="url(#wc)"><path d="M1-25 14-2H1z" fill="#fffaf2"/><path d="M-1-20-11-2h10z" fill="#f3e4d0"/></g></g>
 {sparkle(118,92,1.1)}{sparkle(500,128,.8)}{sparkle(96,250,.9,"#9cc0d6")}{sparkle(528,300,1,"#d9a85e")}{sparkle(150,372,.7,"#9cc0d6")}{sparkle(470,402,.8,"#e8a58c")}{sparkle(300,190,.6,"#d9a85e")}
 {bubbles([(252,476,3),(260,458,2),(356,486,2.6),(364,468,1.8)])}
 <!-- marco pintado -->
