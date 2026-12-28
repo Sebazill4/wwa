@@ -25,7 +25,7 @@ def whale(c1, c2, belly='#d6e5f5', extra='', eye=True):
 <g filter="url(#wc)"><path d="{BELLY}" fill="{belly}" opacity=".95"/><path d="{FIN}" fill="{c1}" opacity=".95"/><path d="{FIN}" fill="none" stroke="{c2}" stroke-width="6" opacity=".45"/></g>
 <g filter="url(#wc)" fill="{c2}" opacity=".85">{spots}</g>
 <g filter="url(#ink)" fill="none" stroke="{c2}" stroke-linecap="round" opacity=".75"><path d="{GROOVES}" stroke-width="5"/></g>
-<g filter="url(#ink)" fill="none" stroke="#2b2230" stroke-linecap="round"><path d="M752 516C800 562 902 564 993 515" stroke-width="7"/></g>
+<g filter="url(#ink)" fill="none" stroke="#3b5f8f" stroke-width="5" stroke-linejoin="round" opacity=".55"><path d="{BODY}"/><path d="{FLUKE_L}"/><path d="{FLUKE_R}"/><path d="{FIN}"/></g><g filter="url(#ink)" fill="none" stroke="#2b2230" stroke-linecap="round"><path d="M752 516C800 562 902 564 993 515" stroke-width="7"/></g>
 {e}
 <g filter="url(#wc2)"><ellipse cx="760" cy="520" rx="26" ry="13" fill="#f19c8f" opacity=".55"/></g>
 {extra}'''

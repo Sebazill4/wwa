@@ -25,6 +25,15 @@ def seaweed(x, flip=1, s=1):
  <path d="M0 0C-8-40 14-70 2-110S18-170 6-220" fill="none" stroke="#6fa38e" stroke-width="10" stroke-linecap="round" opacity=".62"/>
  <path d="M22 0c10-34-10-58 4-92s-6-56 6-86" fill="none" stroke="#9cc3b0" stroke-width="7" stroke-linecap="round" opacity=".55"/>
  <path d="M-20 0c-6-24 8-40-2-64" fill="none" stroke="#6e9f8c" stroke-width="6" stroke-linecap="round" opacity=".5"/></g>'''
+
+def cloud(x,y,s):
+    return f'''<g transform="translate({x} {y}) scale({s})"><g filter="url(#wc)"><path d="M-40 10C-44-4-30-14-18-8-14-24 8-28 16-14 30-20 44-8 38 6 50 10 46 22 34 20H-32C-46 22-50 12-40 10Z" fill="#ffffff" opacity=".95"/></g>
+<g filter="url(#ink)" fill="none" stroke="#8fb4c6" stroke-width="1.3" stroke-linecap="round" opacity=".7"><path d="M-36 18C-46 16-46 6-38 6-40-6-26-12-18-6-12-20 8-24 15-12"/></g></g>'''
+def sparkle(x,y,s,c="#d9a85e"):
+    return f'<g transform="translate({x} {y}) scale({s})" filter="url(#ink)"><path d="M0-9C1-3 3-1 9 0 3 1 1 3 0 9-1 3-3 1-9 0-3-1-1-3 0-9Z" fill="{c}" opacity=".8"/></g>'
+def gull(x,y,s):
+    return f'<g transform="translate({x} {y}) scale({s})" filter="url(#ink)" fill="none" stroke="#5d7f8f" stroke-width="2" stroke-linecap="round"><path d="M-12 2Q-6-6 0 1Q6-6 12 2"/></g>'
+
 src=open(os.path.join(HERE,'atril_acuarela.html')).read()
 defs=re.search(r'<defs>.*?</defs>',src,re.S).group(0)
 html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril acuarela</title>
@@ -32,6 +41,22 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril
 <style>@page {{ size: 610mm 910mm; margin: 0; }} *{{margin:0;padding:0}} html,body{{width:610mm;height:910mm;background:#fbf8f1}} svg{{display:block;width:610mm;height:910mm}}</style></head><body>
 <svg viewBox="0 0 610 910" xmlns="http://www.w3.org/2000/svg">{defs}
 <rect width="610" height="910" fill="#fbf8f1"/><rect width="610" height="910" filter="url(#paper)"/>
+<!-- cielo de acuarela -->
+<g filter="url(#blot)" opacity=".3">
+  <ellipse cx="470" cy="120" rx="240" ry="150" fill="#f7dcc6"/>
+  <ellipse cx="160" cy="320" rx="260" ry="180" fill="#dcebf0"/>
+  <ellipse cx="400" cy="480" rx="280" ry="130" fill="#d5e8ee"/>
+</g>
+<g filter="url(#blot)" opacity=".6"><circle cx="520" cy="92" r="34" fill="#f6c9a6"/></g>
+{cloud(70,170,1.05)}{cloud(548,236,.8)}{cloud(118,486,.7)}
+{gull(470,58,1.1)}{gull(500,74,.8)}{gull(96,62,.9)}{gull(80,410,.7)}
+<g transform="translate(305 594) scale(.9)"><g filter="url(#ink)" fill="none" stroke="#5d7f8f" stroke-width="1.4" stroke-linecap="round"><path d="M0 0v-26"/><path d="M-12 2h26l-4 5h-18z" fill="#e8a58c"/></g><g filter="url(#wc)"><path d="M1-25 14-2H1z" fill="#fffaf2"/><path d="M-1-20-11-2h10z" fill="#f3e4d0"/></g></g>
+{sparkle(118,92,1.1)}{sparkle(500,128,.8)}{sparkle(96,250,.9,"#9cc0d6")}{sparkle(528,300,1,"#d9a85e")}{sparkle(150,372,.7,"#9cc0d6")}{sparkle(470,402,.8,"#e8a58c")}{sparkle(300,190,.6,"#d9a85e")}
+{bubbles([(252,476,3),(260,458,2),(356,486,2.6),(364,468,1.8)])}
+<!-- marco pintado -->
+<g filter="url(#ink)" fill="none" stroke="#9cbfcd" stroke-width="1.3" opacity=".75"><rect x="20" y="20" width="570" height="870" rx="16"/></g>
+<g filter="url(#ink)" fill="none" stroke="#e2bfa6" stroke-width=".9" opacity=".7" stroke-dasharray="3 5"><rect x="27" y="27" width="556" height="856" rx="12"/></g>
+
 
 <!-- texto: una sola familia -->
 <text x="305" y="112" text-anchor="middle" font-family="{FONT}" font-weight="700" font-size="62" fill="#24414f">¡Bienvenidos!</text>
@@ -39,6 +64,7 @@ html=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Atril
 <text x="300" y="262" text-anchor="middle" font-family="{FONT}" font-weight="600" font-size="118" fill="#24414f" transform="rotate(-3 300 262)">Eduardo</text>
 <text x="318" y="362" text-anchor="middle" font-family="{FONT}" font-weight="600" font-size="118" fill="#24414f" transform="rotate(-3 318 362)">Alfonso</text>
 <text x="305" y="428" text-anchor="middle" font-family="{FONT}" font-weight="500" font-size="34" fill="#4a6a78">Alarcón Bolados</text>
+<g filter="url(#ink)" fill="none" stroke="#c98d6e" stroke-width="1.5" stroke-linecap="round"><path d="M214 450q11-7 22 0t22 0 22 0M332 450q11-7 22 0t22 0 22 0"/></g>{shell(305,452,.62)}
 <!-- agua detrás -->
 <g filter="url(#blot)" opacity=".6"><path d="M10 596C120 572 220 600 310 588S500 570 600 592V805H10Z" fill="#b6d6e2"/></g>
 <g filter="url(#brush)" fill="none" stroke-linecap="round">
