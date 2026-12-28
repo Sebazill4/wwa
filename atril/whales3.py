@@ -7,16 +7,13 @@ GROOVES='M420 600C560 650 740 662 900 612M476 640C604 682 762 684 884 648M566 67
 FIN='M556 640C540 700 522 742 498 764C562 764 622 724 642 652Z'
 SPOTS=[(655,285,30,18,-20),(586,326,22,14,-15),(626,330,12,9,0),(536,380,14,9,-10)]
 DROP='M0 -34C16 -12 20 6 0 20C-20 6 -16 -12 0 -34Z'
-def spout(c='#9cc2ea', c2='#5f8cc4'):
-    stem='M746 250C740 212 744 180 757 146C770 180 774 212 769 250Z'
-    arcL='M752 176C718 126 672 110 630 134C672 128 708 150 738 198Z'
-    arcR='M763 176C796 124 842 110 884 134C842 128 808 150 778 198Z'
-    drop=lambda x,y,s,r=0: f'<path d="M0 -34C16 -12 20 6 0 20C-20 6 -16 -12 0 -34Z" transform="translate({x} {y}) rotate({r}) scale({s})"/>'
-    fill=f'<g fill="{c}">'+f'<path d="{stem}"/><path d="{arcL}"/><path d="{arcR}"/>'+drop(757,128,1.05)+drop(640,160,.8,-150)+drop(878,162,.8,150)+'</g>'
-    return ('<g transform="translate(757 250) scale(1.4) translate(-757 -250)">' + f'<g filter="url(#wc)" opacity=".95">{fill}</g>'
-            f'<g filter="url(#ink)" fill="none" stroke="{c2}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"><path d="{stem}"/><path d="{arcL}"/><path d="{arcR}"/></g>'
-            f'<g filter="url(#ink)" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M755 236C752 210 753 186 758 166"/><path d="M700 140C680 138 664 142 654 148"/><path d="M812 140C832 138 850 142 862 150"/></g>'
-            f'<g fill="{c}" opacity=".75"><circle cx="700" cy="104" r="7"/><circle cx="820" cy="98" r="6"/><circle cx="612" cy="196" r="5"/><circle cx="904" cy="200" r="5"/></g></g>')
+def spout(c='#b8d3f1', c2='#86a9d8'):
+    D='M0 -46C18 -20 27 2 0 23C-27 2 -18 -20 0 -46Z'
+    H='M-9 -14C-8 -22 -4 -28 0 -32'
+    drops=[(754,136,0,1.8),(668,168,-40,1.5),(840,168,40,1.5)]
+    body=''.join(f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="{D}" fill="{c}"/><path d="{D}" fill="none" stroke="{c2}" stroke-width="2.6" stroke-linejoin="round"/><path d="{H}" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-8" cy="4" rx="5" ry="7" fill="#ffffff" opacity=".7"/></g>' for x,y,r,s in drops)
+    dots=f'<g fill="{c}" stroke="{c2}" stroke-width="3"><circle cx="700" cy="70" r="10"/><circle cx="814" cy="62" r="8"/><circle cx="604" cy="214" r="7"/><circle cx="902" cy="212" r="8"/></g>'
+    return f'<g filter="url(#ink)">{body}{dots}</g>'
 def whale(c1, c2, belly='#d6e5f5', extra='', eye=True):
     spots=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" transform="rotate({r} {x} {y})"/>' for x,y,a,b,r in SPOTS)
     e=('<circle cx="770" cy="440" r="34" fill="#fff"/><circle cx="779" cy="441" r="22" fill="#2b2230"/><circle cx="770" cy="430" r="7.5" fill="#fff"/><circle cx="786" cy="452" r="3" fill="#fff"/>' if eye else '')
@@ -36,5 +33,5 @@ def whale(c1, c2, belly='#d6e5f5', extra='', eye=True):
 GLASSES=('<g filter="url(#ink)" fill="rgba(255,255,255,.15)" stroke="#2b2230" stroke-width="7"><circle cx="772" cy="440" r="50"/></g>'
          '<g filter="url(#ink)" fill="none" stroke="#2b2230" stroke-width="7" stroke-linecap="round"><path d="M822 432C860 426 900 428 960 438M722 428C680 410 640 396 600 392"/></g>')
 LASHES='<g filter="url(#ink)" stroke="#2b2230" stroke-width="7" stroke-linecap="round"><path d="M748 404l-12-20M772 398l0-22M796 404l12-20"/></g>'
-BOW=('<g transform="translate(862 272) rotate(24) scale(2.4)" filter="url(#wc)"><path d="M0 0-19-12q-5 12 0 24z" fill="#e07f66"/><path d="M0 0 19-12q5 12 0 24z" fill="#e07f66"/><circle r="5.5" fill="#c9634b"/></g>')
+BOW=('<g transform="translate(842 262) rotate(20) scale(2.4)" filter="url(#wc)"><path d="M0 0-19-12q-5 12 0 24z" fill="#e07f66"/><path d="M0 0 19-12q5 12 0 24z" fill="#e07f66"/><circle r="5.5" fill="#c9634b"/></g>')
 HAT=('<g filter="url(#ink)"><path d="M700 252C712 190 856 186 872 246z" fill="#fdfaf3" stroke="#2b2230" stroke-width="7"/><path d="M684 252h206" stroke="#4f86a0" stroke-width="22" stroke-linecap="round"/></g>')
