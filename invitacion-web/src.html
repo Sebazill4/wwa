@@ -433,7 +433,7 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
 <section class="count" aria-labelledby="countH">
   <div class="wrap">
     <h2 id="countH">Cuenta regresiva para el baby shower</h2>
-    <p class="sub">El barco de Eduardo ya zarpó y llega a La Ligua el día de la fiesta: sábado 9 de enero, 16:30 hrs</p>
+    <p class="sub">El barco de Eduardo ya zarpó y llega a La Ligua el día de la fiesta: sábado 9 de enero, 17:30 hrs</p>
     <div class="voyage" id="voyage">
       <div class="vsun" aria-hidden="true"></div>
       <div class="vsea" aria-hidden="true"></div>
@@ -494,11 +494,11 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
       </div>
       <div class="fact">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
-        <div><div class="k">Hora</div><div class="v">Desde las 16:30 hrs</div></div>
+        <div><div class="k">Hora</div><div class="v">Desde las 17:30 hrs</div></div>
       </div>
     </div>
     <div class="btns">
-      <a class="btn sea" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Baby%20shower%20de%20Eduardo&dates=20270109T193000Z%2F20270109T233000Z&ctz=America%2FSantiago&location=Quebrada%20del%20Pobre%2C%20La%20Ligua%2C%20Chile&details=Ubicaci%C3%B3n%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FLpxUBd4CbfwvxkX87">
+      <a class="btn sea" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Baby%20shower%20de%20Eduardo&dates=20270109T203000Z%2F20270110T003000Z&ctz=America%2FSantiago&location=Quebrada%20del%20Pobre%2C%20La%20Ligua%2C%20Chile&details=Ubicaci%C3%B3n%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FLpxUBd4CbfwvxkX87">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
         Agregar a mi calendario
       </a>
@@ -634,7 +634,7 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
   const WHATSAPP = "56956090294";
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbyAXH4uhxV8I574q0GwTxYewyUOi04qE6cvYYlZq_PXoTuFGdUDDPnEnasiF2VmgibE_A/exec"; // URL /exec de la aplicación web de Apps Script (lista de invitados en Google Sheets) // número de quien recibe las confirmaciones, formato 569XXXXXXXX. Vacío: WhatsApp pide elegir el contacto.
   const MAP_URL = "https://maps.app.goo.gl/LpxUBd4CbfwvxkX87";
-  const EVENT = Date.UTC(2027, 0, 9, 19, 30); // 9 ene 2027 16:30 hora de Chile (UTC−3)
+  const EVENT = Date.UTC(2027, 0, 9, 20, 30); // 9 ene 2027 17:30 hora de Chile (UTC−3)
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -700,7 +700,7 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
 
   /* ===== Copiar ubicación ===== */
   $("copyLoc").addEventListener("click", () => {
-    const text = "Baby shower de Eduardo · Sáb 9 de enero 2027, 16:30 hrs · Quebrada del Pobre, La Ligua · " + MAP_URL;
+    const text = "Baby shower de Eduardo · Sáb 9 de enero 2027, 17:30 hrs · Quebrada del Pobre, La Ligua · " + MAP_URL;
     const ok = () => { $("toast").textContent = "Enlace copiado. Pégalo donde quieras."; };
     const fail = () => { $("toast").textContent = MAP_URL; };
     try { navigator.clipboard.writeText(text).then(ok, fail); } catch (e) { fail(); }
@@ -726,7 +726,7 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
     $("notaCount").textContent = nota.value.length + "/300";
     const hola = quien ? "Hola, soy " + quien : "Hola";
     let msg = asist === "si"
-      ? `${hola} 🐳 Confirmo que vamos ${n === 1 ? "1 persona" : n + " personas"} al baby shower de Eduardo, el sábado 9 de enero a las 16:30. ¡Nos vemos!`
+      ? `${hola} 🐳 Confirmo que vamos ${n === 1 ? "1 persona" : n + " personas"} al baby shower de Eduardo, el sábado 9 de enero a las 17:30. ¡Nos vemos!`
       : `${hola}. Lamentablemente no podré ir al baby shower de Eduardo, pero les mando mucho cariño 💙`;
     if (texto) msg += `\n\nMi mensaje en la botella: "${texto}"`;
     $("send").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
