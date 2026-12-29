@@ -726,10 +726,10 @@ input[type=text][aria-invalid=true] { border-color: var(--coral); box-shadow: 0 
     $("notaCount").textContent = nota.value.length + "/300";
     const hola = quien ? "Hola, soy " + quien : "Hola";
     let msg = asist === "si"
-      ? `${hola} 🐳 Confirmo que vamos ${n === 1 ? "1 persona" : n + " personas"} al baby shower de Eduardo, el sábado 9 de enero a las 17:30. ¡Nos vemos!`
-      : `${hola}. Lamentablemente no podré ir al baby shower de Eduardo, pero les mando mucho cariño 💙`;
+      ? `${hola} ⚓ Confirmo que vamos ${n === 1 ? "1 persona" : n + " personas"} al baby shower de Eduardo, el sábado 9 de enero a las 17:30. ¡Nos vemos!`
+      : `${hola}. Lamentablemente no podré ir al baby shower de Eduardo, pero les mando mucho cariño ♥`;
     if (texto) msg += `\n\nMi mensaje en la botella: "${texto}"`;
-    $("send").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    $("send").href = "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(msg);
     if (nombre) nom.removeAttribute("aria-invalid");
     if (apellido) ape.removeAttribute("aria-invalid");
     if (nombre && apellido) $("nameErr").textContent = "";
