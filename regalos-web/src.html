@@ -119,6 +119,16 @@ h2::after { content: ""; display: block; width: 64px; height: 11px; margin-top: 
 
 /* ---------- lista ---------- */
 .list { padding-block: 26px 44px; }
+.aporte { padding-block: 26px 34px; }
+.aporte .box { background: var(--paper); border: 1.5px solid var(--gold); border-radius: 20px; padding: 20px 18px; box-shadow: 0 8px 24px rgba(12,52,70,.08); }
+.aporte p.sub { color: var(--ink-soft); margin: 10px 0 14px; }
+.acct { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.acct li { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.acct li:last-child { border-bottom: 0; }
+.acct span { color: var(--ink-soft); font-size: 14px; }
+.acct b { font-weight: 600; overflow-wrap: anywhere; }
+.copy { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; background: var(--sea); color: #fff; border: 0; font: 600 16px var(--body); padding: 12px 20px; min-height: 44px; border-radius: 14px; cursor: pointer; }
+@media (max-width: 420px) { .acct li { grid-template-columns: 1fr; gap: 0; } }
 .status { font-size: 14px; color: var(--ink-soft); margin: 14px 0 6px; min-height: 20px; }
 .offline { padding: 12px 14px; border-radius: 14px; background: #fff4e8; border: 1px solid #f1cfa6; color: #7a4a1c; font-size: 14px; margin: 10px 0; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 0 -2px; scrollbar-width: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: linear-gradient(var(--foam) 80%, rgba(238,246,243,0)); }
@@ -261,6 +271,24 @@ footer a { color: var(--gold); font-weight: 600; }
   </div>
 </section>
 
+<section class="aporte" id="aporte">
+  <div class="wrap">
+    <h2>¿Prefieres hacer un aporte?</h2>
+    <p class="sub">Si no sabes qué elegir o quieres sumarte a algo más grande, como la silla de auto o la silla de comer, puedes hacer un aporte voluntario por transferencia. Lo usaremos en lo que Eduardo más necesite.</p>
+    <div class="box">
+      <ul class="acct">
+        <li><span>Nombre</span><b>Sebastián Alarcón</b></li>
+        <li><span>RUT</span><b>19.331.496-1</b></li>
+        <li><span>Banco</span><b>Banco Falabella</b></li>
+        <li><span>Tipo de cuenta</span><b>Cuenta Corriente</b></li>
+        <li><span>N° de cuenta</span><b>1-584-214470-7</b></li>
+        <li><span>Correo</span><b>alarconcif@gmail.com</b></li>
+      </ul>
+      <button class="copy" type="button" id="copyAcct"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar datos</button>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p class="big">¡Gracias por sumarte!</p>
@@ -332,6 +360,11 @@ footer a { color: var(--gold); font-weight: 600; }
   const unit = it => /^pan-|^toall/.test(it.id) ? "paquetes" : "unidades";
 
   let toastT;
+  document.getElementById("copyAcct").addEventListener("click", async () => {
+    const txt = "Sebastián Alarcón\nRUT 19.331.496-1\nBanco Falabella\nCuenta Corriente\nN° 1-584-214470-7\nalarconcif@gmail.com";
+    try { await navigator.clipboard.writeText(txt); toast("Datos copiados. ¡Gracias por tu aporte!"); }
+    catch (e) { toast("No se pudo copiar. Mantén presionado el texto para copiarlo."); }
+  });
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
 
   function renderStats() {
